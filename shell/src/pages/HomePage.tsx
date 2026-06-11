@@ -1,11 +1,20 @@
+import { useState } from "react"
+import type { PokemonEntry } from "../api/pokemon"
 import { POKEMON_TYPES } from "../api/pokemon"
 import Header from "../components/Header"
+import SearchModal from "../components/SearchModal"
 import TypeSection from "../components/TypeSection"
 
 function HomePage() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+
+  function handleSelectPokemon(pokemon: PokemonEntry) {
+    console.log("Pokémon seleccionado:", pokemon.name)
+  }
+
   return (
     <div className="min-h-screen bg-base-100">
-      <Header />
+      <Header onSearchClick={() => setIsSearchOpen(true)} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-10">
@@ -20,6 +29,12 @@ function HomePage() {
           ))}
         </div>
       </main>
+
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+        onSelectPokemon={handleSelectPokemon}
+      />
     </div>
   )
 }

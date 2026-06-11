@@ -5,6 +5,19 @@ export interface PokemonEntry {
   name: string
 }
 
+export interface PokemonSearchResult {
+  id: number
+  name: string
+  sprites: {
+    front_default: string
+    other: {
+      "official-artwork": {
+        front_default: string
+      }
+    }
+  }
+}
+
 interface PokeApiTypeResponse {
   pokemon: Array<{
     slot: number
@@ -13,6 +26,13 @@ interface PokeApiTypeResponse {
       url: string
     }
   }>
+}
+
+interface PokeApiListResponse {
+  count: number
+  next: string | null
+  previous: string | null
+  results: Array<{ name: string; url: string }>
 }
 
 export const SPRITE_BASE =
@@ -54,5 +74,54 @@ export function usePokemonByType(type: string) {
     queryKey: ["pokemon", "type", type],
     queryFn: () => fetchPokemonByType(type),
     staleTime: Infinity,
+  })
+}
+
+export async function fetchPokemonList(offset = 0): Promise<PokemonEntry[]> {
+  const res = await fetch(
+    `https://pokeapi.co/api/v2/pokemon?limit=30&offset=${offset}`,
+  )
+  if (!res.ok) throw new Error("Error fetching pokemon list")
+  const data: PokeApiListResponse = await res.json()
+  return data.results.map(({ name, url }) => ({
+    id: Number(url.split("/").findLast(Boolean)),
+    name,
+  }))
+}
+
+export async function fetchPokemonByName(
+  name: string,
+): Promise<PokemonEntry | null> {
+  try {
+    const res = await fetch(
+      `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`,
+    )
+    if (!res.ok) {
+      if (res.status === 404) return null
+      throw new Error(`Error fetching pokemon: ${name}`)
+    }
+    const data: PokemonSearchResult = await res.json()
+    return { id: data.id, name: data.name }
+  } catch {
+    return null
+  }
+}
+
+export function usePokemonList(offset: number, enabled = true) {
+  return useQuery({
+    queryKey: ["pokemon", "list", offset],
+    queryFn: () => fetchPokemonList(offset),
+    staleTime: Infinity,
+    enabled,
+  })
+}
+
+export function usePokemonSearch(name: string) {
+  return useQuery({
+    queryKey: ["pokemon", "search", name],
+    queryFn: () => fetchPokemonByName(name),
+    enabled: name.length > 0,
+    staleTime: Infinity,
+    retry: false,
   })
 }
