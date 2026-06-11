@@ -1,8 +1,11 @@
 import { lazy, Suspense } from "react"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createBrowserRouter, RouterProvider, useParams, useNavigate } from "react-router"
 import LoginPage from "./pages/LoginPage"
 import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
+
+const queryClient = new QueryClient()
 
 const DetailPage = lazy(() => import("mfeDetail/DetailPage"))
 const HistoryPage = lazy(() => import("mfeHistory/HistoryPage"))
@@ -46,7 +49,11 @@ const router = createBrowserRouter([
 ])
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  )
 }
 
 export default App
