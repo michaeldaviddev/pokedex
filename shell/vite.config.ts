@@ -13,7 +13,7 @@ export default defineConfig({
         mfeDetail: 'http://localhost:3001/assets/remoteEntry.js',
         mfeHistory: 'http://localhost:3002/assets/remoteEntry.js',
       },
-      shared: ['react', 'react-dom'],
+      shared: ['react', 'react-dom', '@tanstack/react-query'],
     }),
   ],
 })

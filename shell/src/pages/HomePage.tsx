@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate } from "react-router"
 import type { PokemonEntry } from "../api/pokemon"
 import { POKEMON_TYPES } from "../api/pokemon"
 import Header from "../components/Header"
@@ -6,10 +7,11 @@ import SearchModal from "../components/SearchModal"
 import TypeSection from "../components/TypeSection"
 
 function HomePage() {
+  const navigate = useNavigate()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   function handleSelectPokemon(pokemon: PokemonEntry) {
-    console.log("Pokémon seleccionado:", pokemon.name)
+    navigate(`/pokemon/${pokemon.id}`)
   }
 
   return (
@@ -25,7 +27,7 @@ function HomePage() {
 
         <div className="space-y-10">
           {POKEMON_TYPES.map((type) => (
-            <TypeSection key={type} type={type} />
+            <TypeSection key={type} type={type} onSelectPokemon={handleSelectPokemon} />
           ))}
         </div>
       </main>

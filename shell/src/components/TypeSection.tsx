@@ -1,7 +1,11 @@
+import type { PokemonEntry } from "../api/pokemon"
 import { usePokemonByType } from "../api/pokemon"
 import PokemonCard from "./PokemonCard"
 
-function TypeSection({ type }: Readonly<{ type: string }>) {
+function TypeSection({
+  type,
+  onSelectPokemon,
+}: Readonly<{ type: string; onSelectPokemon?: (pokemon: PokemonEntry) => void }>) {
   const { data, isLoading, isError } = usePokemonByType(type)
 
   return (
@@ -31,7 +35,11 @@ function TypeSection({ type }: Readonly<{ type: string }>) {
       {data && (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {data.map((pkmn) => (
-            <PokemonCard key={pkmn.id} pokemon={pkmn} />
+            <PokemonCard
+                key={pkmn.id}
+                pokemon={pkmn}
+                onClick={() => onSelectPokemon?.(pkmn)}
+              />
           ))}
         </div>
       )}
