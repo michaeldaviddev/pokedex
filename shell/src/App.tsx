@@ -5,7 +5,7 @@ import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
 
 const DetailPage = lazy(() => import("mfeDetail/DetailPage"))
-const HistoryPage = lazy(() => import("./pages/HistoryPage"))
+const HistoryPage = lazy(() => import("mfeHistory/HistoryPage"))
 
 function DetailPageWrapper() {
   const { id } = useParams()

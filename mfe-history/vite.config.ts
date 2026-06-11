@@ -1,11 +1,23 @@
 import { defineConfig } from 'vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
+import react from '@vitejs/plugin-react'
+import federation from '@originjs/vite-plugin-federation'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    federation({
+      name: 'mfeHistory',
+      filename: 'remoteEntry.js',
+      exposes: {
+        './HistoryPage': './src/pages/HistoryPage.tsx',
+      },
+      shared: ['react', 'react-dom'],
+    }),
   ],
+  server: { port: 3002 },
+  build: {
+    target: 'esnext',
+    modulePreload: false,
+    minify: false,
+  },
 })

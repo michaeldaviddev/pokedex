@@ -7,3 +7,8 @@ declare module 'mfeDetail/DetailPage' {
   const DetailPage: FC<DetailPageProps>
   export default DetailPage
 }
+
+declare module 'mfeHistory/HistoryPage' {
+  const HistoryPage: () => JSX.Element
+  export default HistoryPage
+}
