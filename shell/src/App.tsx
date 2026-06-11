@@ -1,11 +1,21 @@
 import { lazy, Suspense } from "react"
-import { createBrowserRouter, RouterProvider } from "react-router"
+import { createBrowserRouter, RouterProvider, useParams, useNavigate } from "react-router"
 import LoginPage from "./pages/LoginPage"
 import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
 
-const DetailPage = lazy(() => import("./pages/DetailPage"))
+const DetailPage = lazy(() => import("mfeDetail/DetailPage"))
 const HistoryPage = lazy(() => import("./pages/HistoryPage"))
+
+function DetailPageWrapper() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DetailPage pokemonId={id} onBack={() => navigate(-1)} />
+    </Suspense>
+  )
+}
 
 const router = createBrowserRouter([
   {
@@ -21,11 +31,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/pokemon/:id",
-        element: (
-          <Suspense fallback={<div>Loading...</div>}>
-            <DetailPage />
-          </Suspense>
-        ),
+        element: <DetailPageWrapper />,
       },
       {
         path: "/history",
