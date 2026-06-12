@@ -3,6 +3,7 @@ declare module 'mfeDetail/DetailPage' {
   interface DetailPageProps {
     pokemonId?: string | number
     onBack?: () => void
+    onPokemonView?: (name: string) => void
   }
   const DetailPage: FC<DetailPageProps>
   export default DetailPage

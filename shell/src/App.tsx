@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createBrowserRouter, RouterProvider, useParams, useNavigate } from "react-router"
 import LoginPage from "./pages/LoginPage"
 import { useThemeStore } from "./store/theme"
+import { useToastStore } from "./store/toast"
 import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
 import MainLayout from "./layouts/MainLayout"
@@ -15,9 +16,14 @@ const HistoryPage = lazy(() => import("mfeHistory/HistoryPage"))
 function DetailPageWrapper() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const showToast = useToastStore((s) => s.show)
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <DetailPage pokemonId={id} onBack={() => navigate(-1)} />
+      <DetailPage
+        pokemonId={id}
+        onBack={() => navigate(-1)}
+        onPokemonView={(name) => showToast(`Último Pokémon visitado: ${name}`)}
+      />
     </Suspense>
   )
 }

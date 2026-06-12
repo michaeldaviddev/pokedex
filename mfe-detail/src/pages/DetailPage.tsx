@@ -4,9 +4,10 @@ import { usePokemonDetail } from "../api/pokemon"
 interface DetailPageProps {
   pokemonId?: string | number
   onBack?: () => void
+  onPokemonView?: (name: string) => void
 }
 
-function DetailPage({ pokemonId, onBack }: Readonly<DetailPageProps>) {
+function DetailPage({ pokemonId, onBack, onPokemonView }: Readonly<DetailPageProps>) {
   const {
     data: pokemon,
     isLoading,
@@ -16,6 +17,7 @@ function DetailPage({ pokemonId, onBack }: Readonly<DetailPageProps>) {
 
   useEffect(() => {
     if (pokemon) {
+      onPokemonView?.(pokemon.name)
       const history = JSON.parse(
         localStorage.getItem("pokedex-history") || "[]",
       )

@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from "react-router"
 import type { PokemonEntry } from "../api/pokemon"
 import Header from "../components/Header"
 import SearchModal from "../components/SearchModal"
+import Toast from "../components/Toast"
 
 function MainLayout() {
   const navigate = useNavigate()
@@ -22,6 +23,7 @@ function MainLayout() {
         onClose={() => setIsSearchOpen(false)}
         onSelectPokemon={handleSelectPokemon}
       />
+      <Toast />
     </div>
   )
 }
