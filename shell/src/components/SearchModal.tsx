@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import type { PokemonEntry } from "../api/pokemon"
 import { usePokemonList, usePokemonSearch } from "../api/pokemon"
 import PokemonCard from "./PokemonCard"
+import { CloseIcon } from "./Icons"
 
 interface SearchModalProps {
   isOpen: boolean
@@ -98,20 +99,7 @@ function SearchModal({ isOpen, onClose, onSelectPokemon }: SearchModalProps) {
           className="input input-bordered w-full"
         />
         <button onClick={onClose} className="btn btn-ghost btn-square">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="size-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <CloseIcon className="size-6" />
         </button>
       </div>
 

@@ -5,6 +5,7 @@ import LoginPage from "./pages/LoginPage"
 import { useThemeStore } from "./store/theme"
 import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
+import MainLayout from "./layouts/MainLayout"
 
 const queryClient = new QueryClient()
 
@@ -30,20 +31,25 @@ const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
-        path: "/home",
-        element: <HomePage />,
-      },
-      {
-        path: "/pokemon/:id",
-        element: <DetailPageWrapper />,
-      },
-      {
-        path: "/history",
-        element: (
-          <Suspense fallback={<div>Loading...</div>}>
-            <HistoryPage />
-          </Suspense>
-        ),
+        element: <MainLayout />,
+        children: [
+          {
+            path: "/home",
+            element: <HomePage />,
+          },
+          {
+            path: "/pokemon/:id",
+            element: <DetailPageWrapper />,
+          },
+          {
+            path: "/history",
+            element: (
+              <Suspense fallback={<div>Loading...</div>}>
+                <HistoryPage />
+              </Suspense>
+            ),
+          },
+        ],
       },
     ],
   },
