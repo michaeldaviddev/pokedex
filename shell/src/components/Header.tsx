@@ -1,10 +1,14 @@
 import { Link, useNavigate } from "react-router"
 import { useAuthStore } from "../store/auth"
+import { useThemeStore } from "../store/theme"
+import { SunIcon, MoonIcon } from "../components/Icons"
 
 function Header({ onSearchClick }: { onSearchClick?: () => void }) {
   const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
+  const theme = useThemeStore((s) => s.theme)
+  const toggleTheme = useThemeStore((s) => s.toggle)
 
   function handleLogout() {
     logout()
@@ -42,6 +46,14 @@ function Header({ onSearchClick }: { onSearchClick?: () => void }) {
           >
             Historial
           </Link>
+
+          <button
+            onClick={toggleTheme}
+            className="btn btn-ghost btn-sm btn-circle"
+            aria-label="Cambiar tema"
+          >
+            {theme === "light" ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
+          </button>
 
           {user && (
             <details className="dropdown dropdown-end">

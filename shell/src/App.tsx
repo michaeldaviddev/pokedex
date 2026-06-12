@@ -1,7 +1,8 @@
-import { lazy, Suspense } from "react"
+import { useEffect, lazy, Suspense } from "react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createBrowserRouter, RouterProvider, useParams, useNavigate } from "react-router"
 import LoginPage from "./pages/LoginPage"
+import { useThemeStore } from "./store/theme"
 import HomePage from "./pages/HomePage"
 import ProtectedRoute from "./components/ProtectedRoute"
 
@@ -49,6 +50,12 @@ const router = createBrowserRouter([
 ])
 
 function App() {
+  const theme = useThemeStore((s) => s.theme)
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme)
+  }, [theme])
+
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />

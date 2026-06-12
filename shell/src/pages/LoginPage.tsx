@@ -1,11 +1,14 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { useAuthStore } from "../store/auth"
-import heroImage from "../assets/hero.png"
+import { useThemeStore } from "../store/theme"
+import { SunIcon, MoonIcon } from "../components/Icons"
 
 function LoginPage() {
   const navigate = useNavigate()
   const login = useAuthStore((s) => s.login)
+  const theme = useThemeStore((s) => s.theme)
+  const toggleTheme = useThemeStore((s) => s.toggle)
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -28,7 +31,15 @@ function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-base-200 p-4">
+    <main className="relative flex min-h-screen items-center justify-center bg-base-200 p-4">
+      <button
+        onClick={toggleTheme}
+        className="btn btn-ghost btn-circle absolute right-4 top-4"
+        aria-label="Cambiar tema"
+      >
+        {theme === "light" ? <MoonIcon className="size-5" /> : <SunIcon className="size-5" />}
+      </button>
+
       <div className="card w-full max-w-md bg-base-100 shadow-xl">
         <div className="card-body items-center text-center">
           <h1 className="card-title text-3xl font-bold">POKEDEX</h1>
